@@ -1,0 +1,8 @@
+I am an experienced web developer looking for a new role.
+
+Experience:
+- Built fullstack applications using ReactJS.
+- Developed backend servers using Express.
+- Styled user interfaces with Tailwind CSS.
+
+I have 3 years of experience building modern web applications with a focus on performance and responsive design.

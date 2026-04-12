@@ -1,0 +1,25 @@
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+/* 1. Target the root elements */
+html, body {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* IE and Edge */
+}
+
+/* 2. Target Chrome, Safari, and all Webkit browsers */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;        /* Optional: makes it invisible */
+  display: none;                  /* Hides it entirely */
+}
+
+/* 3. Universal selector (The "Nuclear" option) */
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}

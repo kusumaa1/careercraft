@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 1. Global Reset & Root Variables */
+:root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  @apply bg-slate-50 dark:bg-[#020617] text-slate-900 dark:text-white transition-colors duration-200;
+}
+
+/* 2. Custom Scrollbar Styles (thin, themed) */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.3);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.15) transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 3. Your Custom Styles */
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(20, 184, 166, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(20, 184, 166, 0.4);
+  flex-shrink: 0;
+}
+
+.inner-dot {
+  width: 12px;
+  height: 12px;
+  background: #14b8a6;
+  border-radius: 50%;
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  color: white;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+/* 4. Cross-Platform Hover Logic */
+@media (hover: hover) {
+  .search-icon:hover {
+    color: #2dd4bf;
+  }
+}
+
+.search-icon:active {
+  color: #2dd4bf;
+  opacity: 0.7;
+}
+
+/* 5. Root Container Fix */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 6. Custom Cursor — only when loaded (body gets .cursor-ready via JS) */
+@media (pointer: fine) {
+  body.cursor-ready,
+  body.cursor-ready a,
+  body.cursor-ready button,
+  body.cursor-ready [role="button"],
+  body.cursor-ready label {
+    cursor: none !important;
+  }
+  /* Always keep native text cursor for inputs and textareas */
+  body.cursor-ready input,
+  body.cursor-ready textarea,
+  body.cursor-ready select,
+  body.cursor-ready [contenteditable] {
+    cursor: text !important;
+  }
+}
+
+/* 7. Premium animation for the cursor halo */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
